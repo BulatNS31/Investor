@@ -112,6 +112,7 @@ button { cursor: pointer; }
 .article-content { font-family: "Source Serif 4", Georgia, serif; }
 .dark .sky-day { opacity: 0; }
 .dark .sky-night { opacity: 1; }
+html[data-cookie-dismissed] .cookie-notice { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

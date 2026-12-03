@@ -10,6 +10,9 @@
           : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.classList.toggle('dark', theme === 'dark');
         document.documentElement.style.colorScheme = theme;
+        if (localStorage.getItem('investor-cookie-notice') === 'dismissed') {
+          document.documentElement.setAttribute('data-cookie-dismissed', '');
+        }
       } catch (_) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

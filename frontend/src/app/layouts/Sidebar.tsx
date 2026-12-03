@@ -3,9 +3,10 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   BarChart3, BookOpen, Building2, ChevronDown, Database, Factory, FileText,
   Globe2, History, Home, Info, LayoutDashboard, LineChart, Mail, PanelLeft,
-  Search, Settings, Sparkles, Users,
+  Search, Settings, Users,
 } from 'lucide-react'
 import type { NavIconName, NavItem, NavSection } from '../navigation/nav.config'
+import { CookieNotice } from './CookieNotice'
 
 const icons = {
   home: Home, building: Building2, globe: Globe2, factory: Factory,
@@ -193,18 +194,7 @@ export function Sidebar({ nav, variant, collapsed, onCollapse, mobile = false, o
         ))}
       </nav>
 
-      {variant === 'site' && (!collapsed || mobile) && (
-        <NavLink to="/about" onClick={closeAfterNavigate} className="mt-2 rounded-3xl bg-gradient-to-br from-[#08705f] to-[#07463f] p-4 text-white shadow-lg">
-          <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[#08705f]"><Sparkles size={19} aria-hidden="true" /></span>
-            <div>
-              <div className="font-bold">Investor Pro</div>
-              <div className="mt-1 text-xs leading-5 text-white/75">Расширенная аналитика, выгрузка данных и сравнения без ограничений</div>
-            </div>
-          </div>
-          <span className="mt-3 block rounded-full bg-[#d3f2ea] py-2.5 text-center text-sm font-bold text-[#07463f]">Подробнее</span>
-        </NavLink>
-      )}
+      {variant === 'site' && (!collapsed || mobile) && <CookieNotice />}
     </aside>
   )
 }

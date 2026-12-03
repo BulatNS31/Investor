@@ -6,18 +6,6 @@ import { Sidebar } from './Sidebar'
 import { SkyBackground } from './SkyBackground'
 import { ThemeToggle } from '../theme/ThemeToggle'
 
-function getPageName(nav: NavSection[], pathname: string) {
-  for (const section of nav) {
-    for (const item of section.items) {
-      if (pathname === item.to) return item.label
-      const child = item.children?.find((entry) => pathname === entry.to)
-      if (child) return child.label
-    }
-  }
-  if (pathname === '/search') return 'Поиск'
-  return pathname.startsWith('/admin') ? 'Администрирование' : 'Investor'
-}
-
 export function AppShell({ nav, variant = 'site', children, isAdmin = false }: {
   nav: NavSection[]
   variant?: 'site' | 'admin'
@@ -110,12 +98,9 @@ export function AppShell({ nav, variant = 'site', children, isAdmin = false }: {
 
       <div className={`relative min-h-screen ${collapsed ? 'lg:pl-[100px]' : 'lg:pl-[304px]'}`}>
         <header className="sticky top-3 z-20 mx-3 flex h-12 items-center justify-between lg:ml-0 lg:mr-4">
-          <div className="glass-pill flex h-12 items-center gap-2 rounded-full px-2 pr-4">
-            <button ref={burgerRef} type="button" className="flex size-10 items-center justify-center rounded-full lg:hidden" aria-label="Открыть меню" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
+          <button ref={burgerRef} type="button" className="glass-pill flex size-11 items-center justify-center rounded-full lg:hidden" aria-label="Открыть меню" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
               <Menu size={20} aria-hidden="true" />
-            </button>
-            <span className="text-sm font-semibold">{getPageName(nav, location.pathname)}</span>
-          </div>
+          </button>
           <div className="flex items-center gap-2">
             {variant === 'site' && isAdmin && (
               <Link to="/admin" className="glass-pill hidden h-10 items-center rounded-full px-4 text-sm font-semibold sm:flex">Админ-панель</Link>

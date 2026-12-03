@@ -36,9 +36,7 @@ export const siteNav: NavSection[] = [
           { label: 'Промышленное производство', to: '/economy/industrial-production', icon: 'globe' },
         ],
       },
-      { label: 'Отрасли', to: '/industries', icon: 'factory' },
-      { label: 'Статистика', to: '/statistics', icon: 'bar-chart' },
-      { label: 'Аналитика', to: '/analytics', icon: 'line-chart' },
+      { label: 'Статьи', to: '/articles', icon: 'line-chart' },
     ],
   },
   {
@@ -48,6 +46,7 @@ export const siteNav: NavSection[] = [
       { label: 'Источники данных', to: '/about/sources', icon: 'database' },
       { label: 'Методология', to: '/about/methodology', icon: 'book' },
       { label: 'Контакты', to: '/about/contacts', icon: 'mail' },
+      { label: 'Cookie', to: '/about/cookies', icon: 'settings' },
     ],
   },
 ]
