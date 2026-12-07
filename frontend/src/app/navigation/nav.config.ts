@@ -1,7 +1,7 @@
 export type NavIconName =
   | 'home' | 'building' | 'globe' | 'factory' | 'bar-chart' | 'line-chart'
   | 'info' | 'database' | 'book' | 'mail' | 'layout' | 'file-text'
-  | 'users' | 'history' | 'settings'
+  | 'users' | 'history' | 'settings' | 'cookie'
 
 export type NavItem = {
   label: string
@@ -46,7 +46,7 @@ export const siteNav: NavSection[] = [
       { label: 'Источники данных', to: '/about/sources', icon: 'database' },
       { label: 'Методология', to: '/about/methodology', icon: 'book' },
       { label: 'Контакты', to: '/about/contacts', icon: 'mail' },
-      { label: 'Cookie', to: '/about/cookies', icon: 'settings' },
+      { label: 'Cookie', to: '/about/cookies', icon: 'cookie' },
     ],
   },
 ]

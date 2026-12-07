@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
-  BarChart3, BookOpen, Building2, ChevronDown, Database, Factory, FileText,
+  BarChart3, BookOpen, Building2, ChevronDown, Cookie, Database, Factory, FileText,
   Globe2, History, Home, Info, LayoutDashboard, LineChart, Mail, PanelLeft,
   Search, Settings, Users,
 } from 'lucide-react'
@@ -12,7 +12,7 @@ const icons = {
   home: Home, building: Building2, globe: Globe2, factory: Factory,
   'bar-chart': BarChart3, 'line-chart': LineChart, info: Info, database: Database,
   book: BookOpen, mail: Mail, layout: LayoutDashboard, 'file-text': FileText,
-  users: Users, history: History, settings: Settings,
+  users: Users, history: History, settings: Settings, cookie: Cookie,
 } satisfies Record<NavIconName, typeof Home>
 
 type SidebarProps = {
