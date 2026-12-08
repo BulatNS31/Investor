@@ -37,6 +37,7 @@ export function Sidebar({ nav, variant, collapsed, onCollapse, mobile = false, o
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({})
   const [flyout, setFlyout] = useState<string | null>(null)
   const firstLinkRef = useRef<HTMLAnchorElement>(null)
+  const firstButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     try {
@@ -56,7 +57,9 @@ export function Sidebar({ nav, variant, collapsed, onCollapse, mobile = false, o
   }, [location.pathname, nav])
 
   useEffect(() => {
-    if (mobile) firstLinkRef.current?.focus()
+  if (!mobile) return
+    // фокусируем первый интерактивный элемент (кнопку-группу или ссылку)
+    ;(firstButtonRef.current ?? firstLinkRef.current)?.focus()
   }, [mobile])
 
   const toggleGroup = (to: string) => {
@@ -82,19 +85,27 @@ export function Sidebar({ nav, variant, collapsed, onCollapse, mobile = false, o
       aria-label="Основная навигация"
     >
       <div className="flex h-11 items-center justify-between px-1">
-        <NavLink to={variant === 'admin' ? '/admin' : '/'} className="flex min-w-0 items-center gap-2.5" aria-label="Investor — на главную" onClick={closeAfterNavigate}>
+        {/* Логотип-иконка — всегда виден, кликабелен для разворота при collapsed */}
+        <NavLink
+          to={variant === 'admin' ? '/admin' : '/'}
+          className={`flex min-w-0 items-center gap-2.5 ${collapsed && !mobile ? 'mx-auto' : ''}`}
+          aria-label="Investor — на главную"
+          onClick={closeAfterNavigate}
+          title={collapsed && !mobile ? 'Investor' : undefined}
+        >
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--text-on-accent)]">
             <LineChart size={20} aria-hidden="true" />
           </span>
           {(!collapsed || mobile) && <span className="text-lg font-bold tracking-tight">Investor</span>}
         </NavLink>
-        {!mobile && (
+
+        {/* Кнопка сворачивания — только в развёрнутом виде и не в мобильном */}
+        {!mobile && !collapsed && (
           <button
             type="button"
             className="flex size-9 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--accent-soft)]"
             onClick={onCollapse}
-            aria-label={collapsed ? 'Развернуть боковую панель' : 'Свернуть боковую панель'}
-            title={collapsed ? 'Развернуть' : 'Свернуть'}
+            aria-label="Свернуть боковую панель"
             aria-pressed={collapsed}
           >
             <PanelLeft size={18} aria-hidden="true" />
@@ -129,7 +140,7 @@ export function Sidebar({ nav, variant, collapsed, onCollapse, mobile = false, o
                   return (
                     <div key={item.to} className="relative">
                       <button
-                        ref={index === 0 ? firstLinkRef : undefined}
+                        ref={index === 0 ? firstButtonRef : undefined}
                         type="button"
                         className={`flex h-11 w-full items-center rounded-xl text-sm font-medium ${collapsed && !mobile ? 'justify-center' : 'gap-3 px-3'} ${active ? 'bg-[var(--active-bg)] text-[var(--active-text)] shadow-sm' : 'text-[var(--text-primary)] hover:bg-[var(--accent-soft)]'}`}
                         onClick={() => collapsed && !mobile ? setFlyout(flyout === item.to ? null : item.to) : toggleGroup(item.to)}
@@ -178,7 +189,7 @@ export function Sidebar({ nav, variant, collapsed, onCollapse, mobile = false, o
                     key={item.to}
                     ref={index === 0 ? firstLinkRef : undefined}
                     to={item.to}
-                    end={item.to === '/' || item.to === '/admin'}
+                    end
                     aria-label={collapsed && !mobile ? item.label : undefined}
                     title={collapsed && !mobile ? item.label : undefined}
                     onClick={closeAfterNavigate}
