@@ -1,11 +1,2 @@
-export const indicatorSlugs = [
-  'gdp',
-  'inflation',
-  'key-rate',
-  'exchange-rates',
-  'unemployment',
-  'public-debt',
-  'industrial-production',
-] as const
-
-export type IndicatorSlug = (typeof indicatorSlugs)[number]
+export { indicatorConfig, indicatorSlugs } from './config.mjs'
+export type { IndicatorSlug } from './config.mjs'

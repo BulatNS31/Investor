@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router'
 import {
   BarChart3, BookOpen, Building2, ChevronDown, Cookie, Database, Factory, FileText,
   Globe2, History, Home, Info, LayoutDashboard, LineChart, Mail, PanelLeft,
@@ -30,31 +30,40 @@ function itemContainsPath(item: NavItem, pathname: string) {
   return item.to !== '/' && pathname.startsWith(`${item.to}/`)
 }
 
+function getInitialOpenGroups(): Record<string, boolean> {
+  try {
+    if (typeof window === 'undefined') return {}
+
+    const saved = JSON.parse(
+      localStorage.getItem('investor-open-groups') || '{}',
+    )
+
+    if (typeof saved !== 'object' || saved === null || Array.isArray(saved)) {
+      return {}
+    }
+
+    return saved as Record<string, boolean>
+  } catch {
+    return {}
+  }
+}
+
 export function Sidebar({ nav, variant, collapsed, onCollapse, mobile = false, onNavigate }: SidebarProps) {
   const location = useLocation()
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({})
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(getInitialOpenGroups())
   const [flyout, setFlyout] = useState<string | null>(null)
   const firstLinkRef = useRef<HTMLAnchorElement>(null)
   const firstButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem('investor-open-groups') || '{}') as Record<string, boolean>
-      setOpenGroups(saved)
-    } catch {}
-  }, [])
-
-  useEffect(() => {
-    setOpenGroups((current) => {
-      const next = { ...current }
-      nav.forEach((section) => section.items.forEach((item) => {
-        if (item.children && itemContainsPath(item, location.pathname) && next[item.to] === undefined) next[item.to] = true
-      }))
-      return next
-    })
-  }, [location.pathname, nav])
+      localStorage.setItem('investor-open-groups', JSON.stringify(openGroups))
+    } catch {
+      // Меню продолжает работать, даже если localStorage недоступен.
+    }
+  }, [openGroups])
 
   useEffect(() => {
   if (!mobile) return
@@ -63,11 +72,10 @@ export function Sidebar({ nav, variant, collapsed, onCollapse, mobile = false, o
   }, [mobile])
 
   const toggleGroup = (to: string) => {
-    setOpenGroups((current) => {
-      const next = { ...current, [to]: !current[to] }
-      try { localStorage.setItem('investor-open-groups', JSON.stringify(next)) } catch {}
-      return next
-    })
+    setOpenGroups((current) => ({
+      ...current,
+      [to]: !current[to],
+    }))
   }
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -135,7 +143,7 @@ export function Sidebar({ nav, variant, collapsed, onCollapse, mobile = false, o
               {section.items.map((item, index) => {
                 const Icon = icons[item.icon]
                 const active = itemContainsPath(item, location.pathname)
-                const open = Boolean(openGroups[item.to])
+                const open = openGroups[item.to] ?? active
                 if (item.children) {
                   return (
                     <div key={item.to} className="relative">

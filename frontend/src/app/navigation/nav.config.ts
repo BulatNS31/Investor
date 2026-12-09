@@ -56,15 +56,6 @@ export const adminNav: NavSection[] = [
     label: 'Управление',
     items: [
       { label: 'Дашборд', to: '/admin', icon: 'layout' },
-      { label: 'Статьи', to: '/admin/articles', icon: 'file-text' },
-      { label: 'Компании', to: '/admin/companies', icon: 'building' },
-      { label: 'Отрасли', to: '/admin/industries', icon: 'factory' },
-      { label: 'Показатели', to: '/admin/indicators', icon: 'line-chart' },
-      { label: 'Статистика', to: '/admin/statistics', icon: 'bar-chart' },
-      { label: 'Источники', to: '/admin/sources', icon: 'database' },
-      { label: 'Пользователи', to: '/admin/users', icon: 'users' },
-      { label: 'История изменений', to: '/admin/history', icon: 'history' },
-      { label: 'Настройки сайта', to: '/admin/settings', icon: 'settings' },
     ],
   },
 ]
