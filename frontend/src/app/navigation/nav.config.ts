@@ -56,6 +56,10 @@ export const adminNav: NavSection[] = [
     label: 'Управление',
     items: [
       { label: 'Дашборд', to: '/admin', icon: 'layout' },
+      { label: 'Статьи', to: '/admin?tab=articles', icon: 'file-text' },
+      { label: 'Компании', to: '/admin?tab=companies', icon: 'building' },
+      { label: 'Медиатека', to: '/admin?tab=media', icon: 'database' },
+      { label: 'Справочники', to: '/admin?tab=references', icon: 'settings' },
     ],
   },
 ]
